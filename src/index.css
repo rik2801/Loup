@@ -1,0 +1,110 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;0,700;0,800;1,500&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --color-loup-electric: #0d4dff;
+  --color-loup-blue: #0d4dff;
+  --color-loup-blue-light: #3d6fff;
+  --color-loup-blue-deep: #0a3ecc;
+  --color-loup-navy: #0b1220;
+  --color-loup-navy-soft: #1a2332;
+  --color-loup-lavender: #8b7cf6;
+  --color-loup-lavender-soft: #ede9fe;
+  --color-loup-blush: #f8f6f4;
+  --color-loup-blush-dark: #f0ece8;
+  --color-loup-muted: #5c6578;
+  --color-loup-border: #e2e0dc;
+
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-editorial: "Instrument Serif", Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-loup-blush font-sans text-loup-navy antialiased;
+    margin: 0;
+  }
+
+  #root {
+    @apply min-h-svh;
+  }
+}
+
+@layer utilities {
+  .logo-navy {
+    filter: brightness(0) saturate(100%) invert(6%) sepia(20%)
+      saturate(2800%) hue-rotate(198deg) brightness(92%) contrast(101%);
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-editorial {
+    font-family: var(--font-editorial);
+  }
+
+  .hero-copy {
+    text-shadow: 0 1px 16px rgba(0, 0, 0, 0.35);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .section-padding {
+    @apply px-5 py-20 sm:px-8 lg:px-12 lg:py-24;
+  }
+
+  .container-wide {
+    @apply mx-auto max-w-7xl;
+  }
+
+  .grid-canvas {
+    background-image:
+      linear-gradient(to right, rgba(29, 110, 245, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(29, 110, 245, 0.06) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .grid-canvas-fine {
+    background-image:
+      linear-gradient(to right, rgba(11, 18, 32, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(11, 18, 32, 0.04) 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+
+  .section-divider {
+    @apply border-t border-loup-border/80;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold;
+  }
+
+  .eyebrow {
+    @apply text-xs font-bold uppercase tracking-[0.14em] text-loup-blue;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hero-protected-media {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-user-drag: none;
+    user-drag: none;
+  }
+}
